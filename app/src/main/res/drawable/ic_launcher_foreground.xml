@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Thermometer body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,24 C50.686,24 48,26.686 48,30 L48,62 C44.686,64.4 42,68.4 42,73 C42,79.627 47.373,85 54,85 C60.627,85 66,79.627 66,73 C66,68.4 63.314,64.4 60,62 L60,30 C60,26.686 57.314,24 54,24 Z" />
+
+    <!-- Thermometer mercury -->
+    <path
+        android:fillColor="#FF6B35"
+        android:pathData="M54,78 C56.761,78 59,75.761 59,73 C59,70.8 57.6,68.9 55.5,68.2 L55.5,42 C55.5,41.172 54.828,40.5 54,40.5 C53.172,40.5 52.5,41.172 52.5,42 L52.5,68.2 C50.4,68.9 49,70.8 49,73 C49,75.761 51.239,78 54,78 Z" />
+
+    <!-- Temperature marks -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.5"
+        android:pathData="M62,45 L66,45 M62,50 L64,50 M62,55 L66,55 M62,60 L64,60" />
+</vector>
