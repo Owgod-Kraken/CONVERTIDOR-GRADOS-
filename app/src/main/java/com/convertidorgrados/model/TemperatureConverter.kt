@@ -46,5 +46,5 @@ object TemperatureConverter {
     /**
      * Formatea el resultado de la conversión con 2 decimales.
      */
-    fun formatResult(value: Double): String = String.format("%.2f", value)
+    fun formatResult(value: Double): String = String.format(java.util.Locale.US, "%.2f", value)
 }

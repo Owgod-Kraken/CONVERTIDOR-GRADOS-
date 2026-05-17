@@ -1,8 +1,8 @@
 package com.convertidorgrados.ui.components
 
 import android.content.Context
-import android.media.AudioAttributes
-import android.media.SoundPool
+import android.media.AudioManager
+import android.media.ToneGenerator
 import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
@@ -70,21 +70,17 @@ fun RotaryKnob(
         }
     }
 
-    // SoundPool para sonidos de clic al girar
-    val soundPool = remember {
-        SoundPool.Builder()
-            .setMaxStreams(2)
-            .setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                    .build()
-            )
-            .build()
+    // ToneGenerator para sonidos de clic al girar
+    val toneGenerator = remember {
+        try {
+            ToneGenerator(AudioManager.STREAM_NOTIFICATION, 30)
+        } catch (_: Exception) {
+            null
+        }
     }
 
     DisposableEffect(Unit) {
-        onDispose { soundPool.release() }
+        onDispose { toneGenerator?.release() }
     }
 
     // Animación suave del ángulo
@@ -144,9 +140,9 @@ fun RotaryKnob(
                                 )
                             }
 
-                            // Sonido de clic
+                            // Sonido de clic suave
                             if (soundEnabled) {
-                                soundPool.play(1, 0.3f, 0.3f, 1, 0, 1.0f)
+                                toneGenerator?.startTone(ToneGenerator.TONE_PROP_ACK, 30)
                             }
                         }
                     }
